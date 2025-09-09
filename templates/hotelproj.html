@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Taj Hotels — Restaurants</title>
+  <meta name="description" content="A clean, responsive directory of Taj Hotels restaurants — includes Taj Mahal Palace (Mumbai), Taj Falaknuma (Hyderabad), Taj Krishna, Quilon (London) and example booking links." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#fff;--card:#fff;--muted:#6b7280;--text:#0b1220;--brand:#b33f2e}
+    *{box-sizing:border-box}body{font-family:Inter,system-ui,Arial;margin:0;background:#f6f7fb;color:var(--text)}.container{max-width:1100px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;gap:12px}
+    .logo{display:flex;align-items:center;gap:10px}
+    .logo-badge{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,#b33f2e,#f28b6c);display:grid;place-items:center;color:#fff;font-weight:700}
+    h1{margin:0;font-size:28px}
+    .controls{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    input,select{padding:10px 12px;border-radius:10px;border:1px solid #e6e9ef;background:white}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid #e9eaf0}
+    .card img{width:100%;height:160px;object-fit:cover;display:block}
+    .card-body{padding:12px}
+    .meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+    .actions{display:flex;gap:8px;margin-top:10px}
+    .btn{padding:8px 12px;border-radius:8px;text-decoration:none;background:#fff;border:1px solid #e6e9ef;color:var(--text);font-weight:600}
+    .btn.primary{background:var(--brand);color:#fff;border-color:transparent}
+    footer{margin-top:28px;color:var(--muted);font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="logo-badge">T</div>
+        <div>
+          <h1>Taj Hotels — Restaurants</h1>
+          <div style="color:var(--muted);font-size:13px">Curated examples from Taj properties (sample data)</div>
+        </div>
+      </div>
+    </header>
+     <a href="/hotelproj/">Go to Hotel Page</a>
+
+    <section class="controls" aria-label="Filters">
+      <input id="q" placeholder="Search restaurant, hotel or city" />
+      <select id="city">
+        <option value="">All cities</option>
+      </select>
+      <select id="hotel">
+        <option value="">All hotels</option>
+      </select>
+      <select id="cuisine">
+        <option value="">All cuisines</option>
+      </select>
+    </section>
+
+    <section id="results" class="grid" aria-live="polite"></section>
+
+    <footer>
+      <p>Data sourced from tajhotels.com — replace sample dataset with your live API or full crawl for production. Need this converted to a Django template or connected to a bookings API? I can do that next.</p>
+    </footer>
+  </div>
+
+  <template id="card-tpl">
+    <article class="card">
+      <img src="" alt="" />
+      <div class="card-body">
+        <h3 class="name" style="margin:0 0 6px"></h3>
+        <div class="meta"></div>
+        <div class="desc" style="font-size:13px;color:#374151;margin-top:6px"></div>
+        <div class="actions">
+          <a class="btn details" target="_blank">Details</a>
+          <a class="btn primary book" target="_blank">Book</a>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    // Sample Taj restaurants dataset (representative — contact numbers and exact hours live on tajhotels.com)
+    const restaurants = [
+      // Taj Mahal Palace, Mumbai
+      {name:'Golden Dragon', hotel:'The Taj Mahal Palace, Mumbai', city:'Mumbai', cuisine:'Sichuan & Cantonese', image:'https://www.tajhotels.com/content/dam/luxury/hotels/Taj-Mahal-Palace-Mumbai/restaurant/goldendragon-1.jpg', details:'Iconic Cantonese and Sichuan fine dining at the Taj Mahal Palace, Colaba.', detailsUrl:'https://www.tajhotels.com/en-in/hotels/taj-mahal-palace-mumbai/restaurants/golden-dragon-mumbai', bookUrl:'https://www.tajhotels.com/en-in/hotels/taj-mahal-palace-mumbai/restaurants'},
+      {name:'Wasabi by Morimoto', hotel:'The Taj Mahal Palace, Mumbai', city:'Mumbai', cuisine:'Japanese', image:'https://www.tajhotels.com/content/dam/luxury/hotels/Taj-Mahal-Palace-Mumbai/restaurant/wasabi-1.jpg', details:'Signature Japanese fine dining by Chef Morimoto.', detailsUrl:'https://www.tajhotels.com/en-in/hotels/taj-mahal-palace-mumbai/restaurants/wasabi-mumbai', bookUrl:'https://www.tajhotels.com/en-in/hotels/taj-mahal-palace-mumbai/restaurants'},
+      {name:'Sea Lounge', hotel:'The Taj Mahal Palace, Mumbai', city:'Mumbai', cuisine:'Afternoon Tea & Café', image:'https://www.tajhotels.com/content/dam/luxury/hotels/Taj-Mahal-Palace-Mumbai/restaurant/sealounge-1.jpg', details:'Classic afternoon tea overlooking the Gateway of India.', detailsUrl:'https://www.tajhotels.com/en-in/hotels/taj-mahal-palace-mumbai/restaurants/sea-lounge', bookUrl:'https://www.tajhotels.com/en-in/hotels/taj-mahal-palace-mumbai/restaurants'},
+
+      // Taj Falaknuma Palace, Hyderabad
+      {name:'Adaa', hotel:'Taj Falaknuma Palace', city:'Hyderabad', cuisine:'Hyderabadi', image:'https://www.tajhotels.com/content/dam/luxury/hotels/Taj-Falaknuma-Palace/restaurant/adaa-1.jpg', details:'Royal Hyderabadi cuisine served in the palace setting.', detailsUrl:'https://www.tajhotels.com/en-in/hotels/taj-falaknuma-palace-hyderabad/restaurants/adaa', bookUrl:'https://www.tajhotels.com/en-in/hotels/taj-falaknuma-palace-hyderabad/restaurants'},
+      {name:'Celeste', hotel:'Taj Falaknuma Palace', city:'Hyderabad', cuisine:'Italian & International', image:'https://www.tajhotels.com/content/dam/luxury/hotels/Taj-Falaknuma-Palace/restaurant/celeste-1.jpg', details:'Italian fine dining inside the palace.', detailsUrl:'https://www.tajhotels.com/en-in/hotels/taj-falaknuma-palace-hyderabad/restaurants/celeste', bookUrl:'https://www.tajhotels.com/en-in/hotels/taj-falaknuma-palace-hyderabad/restaurants'},
+
+      // Taj Krishna, Hyderabad
+      {name:'Firdaus', hotel:'Taj Krishna', city:'Hyderabad', cuisine:'Mughlai & Awadhi', image:'https://www.tajhotels.com/content/dam/luxury/hotels/Taj-Krishna/restaurant/firdaus-1.jpg', details:'Highly regarded for royal Mughlai cuisine.', detailsUrl:'https://www.tajhotels.com/en-in/hotels/taj-krishna-hyderabad/restaurants/firdaus', bookUrl:'https://www.tajhotels.com/en-in/hotels/taj-krishna-hyderabad/restaurants'},
+
+      // London — Quilon (Taj St. James' Court)
+      {name:'Quilon', hotel:"St. James' Court, a Taj Hotel", city:'London', cuisine:'South-West Coastal Indian', image:'https://www.tajhotels.com/content/dam/luxury/hotels/st-james-court-a-taj-hotel-london/restaurant/quilon-1.jpg', details:'Michelin-starred coastal Indian cuisine in London.', detailsUrl:'https://www.tajhotels.com/en-in/hotels/st-james-court-a-taj-hotel-london/restaurants/quilon-london-westminster', bookUrl:'https://quilon.co.uk'}
+    ];
+
+    // Populate filters
+    const cities = [...new Set(restaurants.map(r=>r.city))].sort();
+    const hotels = [...new Set(restaurants.map(r=>r.hotel))].sort();
+    const cuisines = [...new Set(restaurants.map(r=>r.cuisine))].sort();
+    const citySel = document.getElementById('city');
+    const hotelSel = document.getElementById('hotel');
+    const cuisineSel = document.getElementById('cuisine');
+    cities.forEach(c=>citySel.insertAdjacentHTML('beforeend', `<option value="${c}">${c}</option>`));
+    hotels.forEach(h=>hotelSel.insertAdjacentHTML('beforeend', `<option value="${h}">${h}</option>`));
+    cuisines.forEach(c=>cuisineSel.insertAdjacentHTML('beforeend', `<option value="${c}">${c}</option>`));
+
+    function render(list){
+      const container = document.getElementById('results'); container.innerHTML='';
+      const tpl = document.getElementById('card-tpl');
+      list.forEach(r=>{
+        const node = tpl.content.cloneNode(true);
+        node.querySelector('img').src = r.image;
+        node.querySelector('img').alt = `${r.name} - ${r.hotel}`;
+        node.querySelector('.name').textContent = r.name;
+        node.querySelector('.meta').textContent = `${r.cuisine} • ${r.hotel} • ${r.city}`;
+        node.querySelector('.desc').textContent = r.details;
+        node.querySelector('.details').href = r.detailsUrl;
+        node.querySelector('.book').href = r.bookUrl;
+        container.appendChild(node);
+      });
+    }
+
+    function apply(){
+      const q = document.getElementById('q').value.toLowerCase().trim();
+      const city = citySel.value; const hotel = hotelSel.value; const cuisine = cuisineSel.value;
+      let list = restaurants.filter(r=>{
+        const text = `${r.name} ${r.hotel} ${r.city} ${r.cuisine}`.toLowerCase();
+        return (q?text.includes(q):true) && (city? r.city===city:true) && (hotel? r.hotel===hotel:true) && (cuisine? r.cuisine===cuisine:true);
+      });
+      render(list);
+    }
+
+    ['q','city','hotel','cuisine'].forEach(id=>document.getElementById(id).addEventListener('input',apply));
+    // initial render
+    render(restaurants);
+  </script>
+</body>
+</html>

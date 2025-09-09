@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SRS Hotel - Book Room</title>
+  <style>
+      .hero {
+      background: url('https://plus.unsplash.com/premium_photo-1661964071015-d97428970584?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aG90ZWx8ZW58MHx8MHx8fDA%3D') no-repeat center;
+      background-size: cover;
+      border-radius: 10px;
+      height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 5px #000;
+      margin-left: -37px;
+      margin-right: -37px;
+    }
+     body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f8f9fa;
+      color: #333;
+    }
+    header {
+      background: #2c3e50;
+      color: #fff;
+      padding: 20px;
+      margin-left: -38px;
+      margin-right: -38px;
+      margin-top: -1px;
+      text-align: center;
+      margin-top: 1px;
+    }
+    header h1 {
+      margin: 0;
+    }
+    nav {
+      background: #34495e;
+      padding: 10px;
+      margin-left: -39px;
+      margin-right: -38px;
+      text-align: center;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #f39c12;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+       form {
+      max-width: 500px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+     label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #27ae60;
+      color: #fff;
+      padding: 15px;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      font-size: 23px;
+    }
+    button:hover {
+      background: #219150;
+    }
+        footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 69px;
+      margin-left: -39px;
+      margin-right: -42px;
+      margin-bottom: -51px;
+    }
+  </style>
+</head>
+<body>
+   <header>
+    <h1>🏨 SRS Hotel - Anantapur</h1>
+    <p>Comfort • Luxury • Affordability</p>
+  </header>
+
+  <nav>
+    <a href="#rooms">Rooms</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="hero">
+    Welcome to SRS Hotel, Anantapur
+  </div>
+<hr>
+<form method="post" action="{% url 'payment' %}">
+  {% csrf_token %}
+  <input type="text" name="name" value="{{ name }}"><br>
+  <input type="text" name="room" value="{{ room }}"><br>
+  <input type="text" name="checkin" value="{{ checkin }}"><br>
+  <input type="text" name="checkout" value="{{ checkout }}"><br>
+  <input type="text" name="num_rooms" value="{{ num_rooms }}"><br>
+  <label>Price per Room (per night):</label>
+    <input type="text" id="price" name="price" value="2500" readonly><br>
+
+    <label>Total Price:</label>
+  <input type="text"  name="total_price" value="{{ total_price }}">
+
+  <button type="submit">Proceed to Payment 💳</button>
+</form>
+
+<a href="{% url 'srshotel' %}">Back to Hotel Page</a>
+<footer>
+    <p>&copy; 2025 SRS Hotel, Anantapur. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
